@@ -1,12 +1,71 @@
+
 ## Ajustes en SinergiaCRM
 
-Para que la integración entre SinergiaCRM y SinergiaDA funcione adecuadamente, es necesario configurar algunas variables, que deben ser establecidas vía código en el fichero config_override.php de la instancia de SinergiaCRM. Para modificar estas variables es necesario tener acceso al fichero config_override.php de la instancia.
+Para que la integración entre SinergiaCRM y SinergiaDA funcione adecuadamente, es necesario configurar algunas variables en el fichero `config_override.php` de la instancia de SinergiaCRM. Para modificar estas variables es necesario tener acceso a este fichero.
 
-| Variable | Descripción | Opciones | Ejemplo de Configuración |
-|----------|-------------|----------|--------------------------|
-| **$sugar_config['stic_sinergiada']['enabled']** | Activa o desactiva la funcionalidad de SinergiaDA. Si está desactivada, no se muestran los menús correspondientes a SinergiaDA ni es posible realizar la sincronización con la instancia de SinergiaDA. | - **True**: Activa la funcionalidad.<br>- **False** o ausente: Desactiva la funcionalidad. | `$sugar_config['stic_sinergiada']['enabled'] = True;` |
-| **$sugar_config['stic_sinergiada']['publish_as_table']** | Define cómo se presentarán los datos en SinergiaDA. Los datos pueden exponerse como vistas MySQL o convertirse a tablas. | - **False**: Datos como vistas.<br>- **True**: Datos como tablas.<br>- **Lista de módulos**: Array con módulos que deben generarse como tablas. | `$sugar_config['stic_sinergiada']['publish_as_table'] = True;`<br>`$sugar_config['stic_sinergiada']['publish_as_table'][0] = 'stic_Payments';` |
-| **$sugar_config['stic_sinergiada']['config']** | Array con pares de clave-valor que son enviados a SinergiaDA para establecer alguna configuración actual o futura. | - **cache = False;**<br>- **cache_rebuild = '03:00';** | `$sugar_config['stic_sinergiada']['config']['cache'] = False;`<br>`$sugar_config['stic_sinergiada']['config']['cache_rebuild'] = '03:00';` |
-| **$sugar_config['stic_sinergiada']['seed_string']** | Cadena aleatoria usada por SinergiaDA para encriptar algunos valores en la base de datos y para securizar la llamada a updateModel. | N/A | `$sugar_config['stic_sinergiada']['seed_string'] = 'randomStringHere';` |
-| **$sugar_config['stic_sinergiada_public']['url']** | URL personalizada en que se encuentra la instancia de SinergiaDA. Si no se define se utiliza la URL de la instancia de SinergiaCRM, substituyendo "sinergiacrm" por "sinergiada". | N/A | `$sugar_config['stic_sinergiada_public']['url'] = 'https://miurlpersonalizada.miasociacion.org/sda/';` |
-| **$sugar_config['stic_sinergiada']['group_permissions_enabled']** | Booleano que determina si SinergiaDA usará los permisos de acceso a registros de los grupos de seguridad definidos en SinergiaCRM. | - **True**: Permisos de acceso activos.<br>- **False** o cualquier otro valor o ausencia de la variable: Permisos de acceso inactivos. | `$sugar_config['stic_sinergiada']['group_permissions_enabled'] = True;` |
+### Variables de configuración
+
+#### 1. Activación de SinergiaDA
+
+```php
+$sugar_config['stic_sinergiada']['enabled'] = True;
+```
+
+- **Descripción**: Activa o desactiva la funcionalidad de SinergiaDA.
+- **Opciones**:
+  - `True`: Activa la funcionalidad.
+  - `False` o ausente: Desactiva la funcionalidad.
+- **Efecto**: Si está desactivada, no se muestran los menús correspondientes a SinergiaDA ni es posible realizar la sincronización.
+
+#### 2. Formato de presentación de datos
+
+```php
+$sugar_config['stic_sinergiada']['publish_as_table'] = True;
+$sugar_config['stic_sinergiada']['publish_as_table'][0] = 'stic_Payments';
+```
+
+- **Descripción**: Define cómo se presentarán los datos en SinergiaDA.
+- **Opciones**:
+  - `False`: Datos como vistas MySQL.
+  - `True`: Todos los datos como tablas.
+  - Array de módulos: Especifica qué módulos deben generarse como tablas.
+
+#### 3. Configuraciones adicionales
+
+```php
+$sugar_config['stic_sinergiada']['config']['cache'] = False;
+$sugar_config['stic_sinergiada']['config']['cache_rebuild'] = '03:00';
+```
+
+- **Descripción**: Array con pares de clave-valor para configuraciones actuales o futuras de SinergiaDA.
+- **Ejemplos**:
+  - `cache`: Activación/desactivación de caché.
+  - `cache_rebuild`: Hora de reconstrucción de caché.
+
+#### 4. Cadena de seguridad
+
+```php
+$sugar_config['stic_sinergiada']['seed_string'] = 'randomStringHere';
+```
+
+- **Descripción**: Cadena aleatoria para encriptación y seguridad en llamadas a updateModel.
+
+#### 5. URL personalizada
+
+```php
+$sugar_config['stic_sinergiada_public']['url'] = 'https://miurlpersonalizada.miasociacion.org/sda/';
+```
+
+- **Descripción**: URL personalizada de la instancia de SinergiaDA.
+- **Nota**: Si no se define, se usa la URL de SinergiaCRM, reemplazando "sinergiacrm" por "sinergiada".
+
+#### 6. Permisos de grupo
+
+```php
+$sugar_config['stic_sinergiada']['group_permissions_enabled'] = True;
+```
+
+- **Descripción**: Determina si SinergiaDA usará los permisos de acceso a registros de los grupos de seguridad de SinergiaCRM.
+- **Opciones**:
+  - `True`: Permisos de acceso activos.
+  - `False` o ausente: Permisos de acceso inactivos.
