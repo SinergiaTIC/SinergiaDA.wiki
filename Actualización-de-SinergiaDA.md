@@ -1,6 +1,3 @@
-Tienes razón, me disculpo por el error. Aquí tienes la versión corregida, con un único bloque de código listo para copiar y pegar:
-
-
 # Actualización de SinergiaDA
 
 ## Preparación
@@ -50,22 +47,4 @@ Tienes razón, me disculpo por el error. Aquí tienes la versión corregida, con
    npm run build:prod 
    cd ../..
    ```
-
-## Notas adicionales
-
-- Asegúrate de tener suficiente espacio en disco para la copia de seguridad y la actualización.
-- Verifica que todas las dependencias estén actualizadas antes de iniciar el proceso.
-- Después de la actualización, realiza pruebas para asegurar que todo funcione correctamente.
-
-## Solución de problemas
-
-Si encuentras algún problema durante el proceso de actualización, consulta los siguientes recursos:
-
-- Logs de PM2: pm2 logs
-- Logs de la aplicación: Revisa los archivos de log en la carpeta correspondiente
-- Documentación oficial de SinergiaDA: [Enlace a la documentación]
-
-Para obtener ayuda adicional, contacta al equipo de soporte técnico.
-
-
-Ahora sí, este es un único bloque de código sin anidaciones, listo para copiar y pegar en tu wiki de GitHub. Los comandos están en líneas separadas sin marcadores de código adicionales para evitar problemas de formato.
+7. En este punto la instancia de SinergiaDA ya debe estar actualizada a la última versión
