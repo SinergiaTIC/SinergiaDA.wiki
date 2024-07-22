@@ -1,6 +1,5 @@
 # Actualización de SinergiaDA
 
-## Preparación
 
 1. Navega a la carpeta del repositorio de SinergiaDA:
 
