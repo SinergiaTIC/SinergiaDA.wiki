@@ -50,6 +50,7 @@ git clone https://github.com/SinergiaTIC/SinergiaDA.git sinergiada
    ```bash
    npm run start:pm2
    ```
+   **Importante:** Tras un reinicio del sistema será necesario ejecutar este comando para iniciar el servicio. Se recomienda incluirlo en algún script de inicio del sistema.
 
 7. **Configurar las credenciales de acceso a la base de datos de SinergiaCRM:** Se deben indicar las credenciales de acceso en el fichero `./sinergiada/eda/eda_api/config/sinergiacrm.config.js`, reemplazando los valores existentes por las credenciales válidas.
 
@@ -112,7 +113,7 @@ Para que SinergiaDA pueda utilizar los datos de SinergiaCRM, debe realizarse var
 
 En este punto, el backend de SinergiaDA debería poder conectar con SinergiaCRM para utilizarlos como una fuente de datos y poder generar informes con los datos de SinergiaCRM.
 
-### Instalar los infomrmes de ejemplo
+### Instalar los informes de ejemplo
 En la carpeta `docs/reports/base-reports/` existe un volcado con ejemplos de informes con datos de los principales módulos de SinergiaCRM, estos ejemplos pueden ser cargados en la instancia de SinergiaDA usando el siguiente comando:
 
 **Importante: <span style="color:red;">Al cargar los informes de este modo, se eliminarán los informes previamente existentes</span>**
